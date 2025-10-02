@@ -53,16 +53,44 @@ Recommended 3-week sprint timeline:
 
 ## Working with This Repository
 
-This is a **learning repository**, not a code project. There are:
-- No build commands or test runners
-- No package managers or dependencies
-- No source code to compile
+This repository now contains **both educational materials AND a production Node.js application**:
 
-The repository serves as organized storage for:
+### Educational Materials (Product Marketing/)
 - Educational materials in Markdown format
 - Study progress tracking
 - Assignment templates and submissions
 - Research and interview documentation
+
+### Telegram Interview Bot (Root)
+A production-ready Node.js/TypeScript application that conducts deep interviews via Telegram using Claude Agent SDK.
+
+**Tech Stack:**
+- Node.js + TypeScript
+- Claude Agent SDK (@anthropic-ai/claude-agent-sdk)
+- Telegram Bot API (node-telegram-bot-api)
+- Yarn package manager
+
+**Key Commands:**
+```bash
+yarn install      # Install dependencies
+yarn dev          # Development with hot reload
+yarn build        # Compile TypeScript
+yarn start        # Run production build
+yarn type-check   # Type checking
+```
+
+**Project Structure:**
+```
+src/
+├── bot/              # Telegram bot handlers
+├── interview/        # Interview coordinator & Claude integration
+├── storage/          # Session and file management
+├── types/            # TypeScript definitions
+└── index.ts          # Main entry point
+config/               # Configuration files
+agents/deep-interview/ # Interview transcripts storage
+docs/                 # Technical documentation
+```
 
 ## Important Context
 
@@ -110,3 +138,116 @@ The repository serves as organized storage for:
 - Offers to save full transcript for analysis
 
 **Usage**: Simply run `/deep-interview` to begin a practice interview session for Assignment 4 preparation.
+
+## Telegram Interview Bot Application
+
+### Overview
+A production-ready Telegram bot that conducts professional deep interviews about food delivery services using Claude's AI capabilities. The bot automates the interview process from Assignment 4, making it accessible via Telegram for real user research.
+
+### Architecture Components
+
+#### 1. Storage Layer (`src/storage/`)
+- **SessionStore**: In-memory session management with auto-cleanup
+- **FileManager**: Transcript file operations with unique timestamp-based filenames
+- Each interview creates a new file: `{name}_{profession}_{date}_{time}.md`
+
+#### 2. Interview Management (`src/interview/`)
+- **ClaudeInterviewAgent**: Claude Agent SDK integration for AI-powered interviews
+- **InterviewCoordinator**: State machine managing interview lifecycle
+- **States**: idle → awaiting_name → awaiting_profession → active_interview → completed
+
+#### 3. Bot Handlers (`src/bot/`)
+- **TelegramBotHandler**: Message routing, typing indicators, long message splitting
+- **Commands**: `/start`, `/interview`, `/stop`, `/status`, `/help`
+- Supports unlimited concurrent users with isolated sessions
+
+### Environment Configuration
+
+Required environment variables (create `.env` from `.env.template`):
+```bash
+TELEGRAM_BOT_TOKEN=your_telegram_bot_token
+ANTHROPIC_API_KEY=your_anthropic_api_key
+```
+
+Optional (with defaults):
+```bash
+SESSION_TIMEOUT_MINUTES=60
+BOT_POLLING_INTERVAL=1000
+MAX_MESSAGE_LENGTH=4096
+TRANSCRIPT_BASE_PATH=./agents/deep-interview
+```
+
+### Getting API Keys
+
+1. **Telegram Bot Token**:
+   - Message [@BotFather](https://t.me/botfather) on Telegram
+   - Send `/newbot` and follow instructions
+   - Copy the token provided
+
+2. **Anthropic API Key**:
+   - Visit [console.anthropic.com](https://console.anthropic.com/)
+   - Create account and generate API key
+   - Copy the key
+
+### Running the Bot
+
+**Development:**
+```bash
+# Setup
+cp .env.template .env
+# Edit .env with your tokens
+yarn install
+
+# Run
+yarn dev
+```
+
+**Production:**
+```bash
+yarn build
+yarn start
+```
+
+### How It Works
+
+1. User starts conversation with `/start` on Telegram
+2. Bot asks for name and profession
+3. Creates unique transcript file in `agents/deep-interview/`
+4. Claude conducts structured interview following the guide
+5. Every message exchange is saved to transcript in real-time
+6. Interview concludes naturally or with `/stop` command
+7. Final analysis appended to transcript
+8. User can start new interview anytime
+
+### Key Features
+
+- ✅ **AI-Powered**: Uses Claude Agent SDK for intelligent interviewing
+- ✅ **Real-time Saving**: Every exchange immediately persisted to markdown
+- ✅ **Multi-user**: Handles unlimited concurrent interviews
+- ✅ **State Management**: Robust state machine with error recovery
+- ✅ **UX Optimized**: Typing indicators, message splitting, graceful errors
+- ✅ **Production Ready**: Comprehensive logging, monitoring, graceful shutdown
+- ✅ **Type Safe**: Full TypeScript implementation
+
+### Documentation
+
+Comprehensive guides available in `docs/`:
+- `telegram-interview-bot-architecture.md` - System architecture
+- `agent-sdk/` - Claude Agent SDK documentation
+- `bot-implementation-guide.md` - Implementation details
+- `claude-agent-implementation.md` - Claude integration patterns
+- `telegram-api-patterns.md` - Telegram API best practices
+
+Quick references:
+- `QUICK_START.md` - 30-second setup guide
+- `IMPLEMENTATION_SUMMARY.md` - What was built
+- `IMPLEMENTATION_CHECKLIST.md` - Testing checklist
+
+### Integration with Course Materials
+
+The bot implements the interview guide from:
+- `.claude/commands/deep-interview.md` (Claude Code slash command)
+- `config/interview-guide.md` (Bot configuration)
+- `Product Marketing/Спринт 1/CoursePaper/.../Задание 3` (Assignment 3)
+
+This allows practicing Assignment 4 (conducting interviews) via Telegram with real users.
