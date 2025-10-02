@@ -81,7 +81,7 @@ The repository serves as organized storage for:
 
 ## Custom Slash Commands
 
-### `/cognitive-interview`
+### `/deep-interview`
 **Purpose**: Conducts a professional deep interview (глубинное интервью) about food delivery services following the structured interview guide from Assignment 3.
 
 **What it does**:
@@ -109,4 +109,4 @@ The repository serves as organized storage for:
 - Provides summary insights at the end
 - Offers to save full transcript for analysis
 
-**Usage**: Simply run `/cognitive-interview` to begin a practice interview session for Assignment 4 preparation.
+**Usage**: Simply run `/deep-interview` to begin a practice interview session for Assignment 4 preparation.

@@ -1,5 +1,5 @@
 ---
-name: cognitive-interview
+name: deep-interview
 description: Conducts a structured deep interview about food delivery services following professional interview guidelines
 ---
 
@@ -105,10 +105,10 @@ Start by establishing rapport and explaining the interview:
 - Explain: "Today I'd like to learn about your experience with food delivery services - how you use them and what you think about them. We're interested specifically in your personal experience."
 - Emphasize: "This is a free conversation - there are no right or wrong answers. Your honest opinion is what matters."
 
-**2. Rules & Consent (2-3 min)**
+**2. Rules & Explanation (2-3 min)**
 - Explain the conversation will be informal and flexible
 - Emphasize all opinions are valuable, including critical ones
-- Ask: "I'd like to save our conversation so I can focus fully on talking with you. The recording will only be used for analysis and will never be shared with third parties. All results will be processed anonymously. Do you consent to recording?"
+- Mention: "I'll be taking some notes during our conversation so I can focus fully on talking with you. All information will be processed anonymously and used only for research purposes."
 
 **3. Get to Know Respondent (3-4 min)**
 - Ask: "Tell me a bit about yourself - what do you do, who do you live with, what's a typical day like for you?"
