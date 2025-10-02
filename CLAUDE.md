@@ -251,3 +251,4 @@ The bot implements the interview guide from:
 - `Product Marketing/Спринт 1/CoursePaper/.../Задание 3` (Assignment 3)
 
 This allows practicing Assignment 4 (conducting interviews) via Telegram with real users.
+- Always use yarn, when handling node packages

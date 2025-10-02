@@ -1,8 +1,7 @@
-import { query } from '@anthropic-ai/claude-agent-sdk';
+import { query, type SDKAssistantMessage } from '@anthropic-ai/claude-agent-sdk';
 import * as fs from 'fs/promises';
 import * as path from 'path';
 import { ConversationMessage } from '../types';
-import { fileManager } from '../storage/file-manager';
 import { config } from '../../config/bot-config';
 
 /**
@@ -178,13 +177,13 @@ Now begin the interview introduction as specified in your instructions.`;
       // Query Claude with streaming
       const stream = query({
         prompt: conversationHistory,
-        systemPrompt: this.systemPrompt,
-        apiKey: config.anthropicApiKey,
-        model: 'claude-3-5-sonnet-20241022',
-        maxTokens: 4096,
-        // Allow file operations for transcript management
-        allowedTools: ['read_file', 'write_file', 'edit_file'],
-        allowedDirectories: [config.transcriptBasePath],
+        options: {
+          systemPrompt: this.systemPrompt,
+          model: 'claude-3-5-sonnet-20241022',
+          // Allow file operations for transcript management
+          allowedTools: ['read_file', 'write_file', 'edit_file'],
+          additionalDirectories: [config.transcriptBasePath],
+        },
       });
 
       // Collect the complete response
@@ -194,24 +193,35 @@ Now begin the interview introduction as specified in your instructions.`;
       for await (const message of stream) {
         messageCount++;
 
-        if (message.role === 'assistant' && message.content) {
-          fullResponse += message.content;
+        // Handle assistant messages
+        if (message.type === 'assistant') {
+          const assistantMsg = message as SDKAssistantMessage;
+          // Extract text content from the message
+          const textContent = assistantMsg.message.content
+            .filter((c: any) => c.type === 'text')
+            .map((c: any) => c.text)
+            .join('');
 
-          console.log('[ClaudeAgent] Received message chunk', {
-            sessionId,
-            chunkNumber: messageCount,
-            chunkLength: message.content.length,
-            totalLength: fullResponse.length,
-          });
-        }
+          if (textContent) {
+            fullResponse += textContent;
 
-        // Log tool calls if any
-        if (message.toolCalls && message.toolCalls.length > 0) {
-          console.log('[ClaudeAgent] Tool calls detected', {
-            sessionId,
-            toolCount: message.toolCalls.length,
-            tools: message.toolCalls.map(tc => tc.name),
-          });
+            console.log('[ClaudeAgent] Received message chunk', {
+              sessionId,
+              chunkNumber: messageCount,
+              chunkLength: textContent.length,
+              totalLength: fullResponse.length,
+            });
+          }
+
+          // Log tool calls if any
+          const toolUses = assistantMsg.message.content.filter((c: any) => c.type === 'tool_use');
+          if (toolUses.length > 0) {
+            console.log('[ClaudeAgent] Tool calls detected', {
+              sessionId,
+              toolCount: toolUses.length,
+              tools: toolUses.map((tc: any) => tc.name),
+            });
+          }
         }
       }
 
