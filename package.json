@@ -5,11 +5,8 @@
   "main": "dist/index.js",
   "scripts": {
     "dev": "nodemon --exec ts-node src/index.ts",
-    "dev:simple": "nodemon --exec ts-node src/index-simple.ts",
     "build": "tsc",
-    "build:simple": "tsc src/bot-simple.ts --outDir dist --esModuleInterop --resolveJsonModule --skipLibCheck",
     "start": "node dist/index.js",
-    "start:simple": "node dist/bot-simple.js",
     "type-check": "tsc --noEmit"
   },
   "keywords": [
