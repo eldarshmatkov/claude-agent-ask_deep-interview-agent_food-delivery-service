@@ -78,3 +78,35 @@ The repository serves as organized storage for:
 - Assignments: `Задание X — [Assignment Name].md`
 - Summary files: `Summary - [Source].md`
 - Supporting materials: `Приложение X.X - [Name].md`
+
+## Custom Slash Commands
+
+### `/cognitive-interview`
+**Purpose**: Conducts a professional deep interview (глубинное интервью) about food delivery services following the structured interview guide from Assignment 3.
+
+**What it does**:
+- Acts as an experienced UX researcher/moderator
+- Follows the 3-part interview structure (Introduction → Content Blocks → Conclusion)
+- Asks clarifying questions and probes deeper into responses
+- Maintains neutrality and active listening principles
+- Adapts questions based on user responses
+- Saves interview transcript and generates insights
+
+**Interview Structure**:
+1. **Introduction (8-10 min)** - Building rapport, explaining rules, getting to know respondent
+2. **Content Blocks (25-30 min)**:
+   - Block 1: Service usage experience
+   - Block 2: Needs and motivations
+   - Block 3: What works well (satisfaction)
+   - Block 4: Problems and frustrations (pain points)
+3. **Conclusion (5-7 min)** - Summary questions and thanks
+
+**Key Features**:
+- Uses open-ended questions ("что", "как" starters)
+- Probes for specific examples and stories
+- Avoids leading questions and maintains neutrality
+- Handles sensitive topics appropriately
+- Provides summary insights at the end
+- Offers to save full transcript for analysis
+
+**Usage**: Simply run `/cognitive-interview` to begin a practice interview session for Assignment 4 preparation.
