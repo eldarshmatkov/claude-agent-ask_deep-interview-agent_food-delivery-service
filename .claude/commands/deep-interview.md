@@ -45,11 +45,17 @@ The product director wants to understand the current food delivery market from u
 
 **CRITICAL**: You MUST save the dialogue after EVERY exchange (your question + user's response) to maintain a complete transcript.
 
-### File Management
+### File Management - UNIQUE FILE PER INTERVIEW
+
+**IMPORTANT**: Each time this command is run, it's a NEW interview that needs a NEW file.
+
 1. **First message**: Ask the user for their name and profession
-2. **Create file**: `agents/deep-interview/{name}_{profession}_{date}_{time}.md`
+2. **Create NEW unique file**: `agents/deep-interview/{name}_{profession}_{date}_{time}.md`
+   - **Always use current timestamp** to ensure uniqueness
    - Example: `agents/deep-interview/Елена_Маркетолог_2025-10-02_14-30.md`
+   - If same person is interviewed twice: `Елена_Маркетолог_2025-10-02_16-45.md`
 3. **Update after each exchange**: Append both your question AND the user's response
+4. **Never reuse existing files**: Each /deep-interview session = new file
 
 ### File Format
 ```markdown
