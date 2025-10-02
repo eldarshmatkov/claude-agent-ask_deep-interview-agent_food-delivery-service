@@ -72,21 +72,31 @@ A production-ready Node.js/TypeScript application that conducts deep interviews 
 
 **Key Commands:**
 ```bash
-yarn install      # Install dependencies
-yarn dev          # Development with hot reload
-yarn build        # Compile TypeScript
-yarn start        # Run production build
-yarn type-check   # Type checking
+yarn install       # Install dependencies
+
+# Original Implementation (Multi-Layer)
+yarn dev           # Development with hot reload
+yarn build         # Compile TypeScript
+yarn start         # Run production build
+
+# Simplified Implementation (Single-File)
+yarn dev:simple    # Development with simplified bot
+yarn build:simple  # Compile simplified bot
+yarn start:simple  # Run simplified bot
+
+yarn type-check    # Type checking
 ```
 
 **Project Structure:**
 ```
 src/
-├── bot/              # Telegram bot handlers
-├── interview/        # Interview coordinator & Claude integration
-├── storage/          # Session and file management
+├── bot/              # Telegram bot handlers (original)
+├── interview/        # Interview coordinator & Claude integration (original)
+├── storage/          # Session and file management (original)
 ├── types/            # TypeScript definitions
-└── index.ts          # Main entry point
+├── index.ts          # Main entry point (original multi-layer)
+├── bot-simple.ts     # Simplified single-file implementation
+└── index-simple.ts   # Entry point for simplified version
 config/               # Configuration files
 agents/deep-interview/ # Interview transcripts storage
 docs/                 # Technical documentation
@@ -143,6 +153,10 @@ docs/                 # Technical documentation
 
 ### Overview
 A production-ready Telegram bot that conducts professional deep interviews about food delivery services using Claude's AI capabilities. The bot automates the interview process from Assignment 4, making it accessible via Telegram for real user research.
+
+**Two Implementations Available:**
+1. **Original Multi-Layer Architecture** (`src/index.ts`) - Full-featured production version with separate layers
+2. **Simplified Single-File** (`src/bot-simple.ts`) - Streamlined version with direct Claude SDK usage (69% less code)
 
 ### Architecture Components
 
@@ -242,6 +256,26 @@ Quick references:
 - `QUICK_START.md` - 30-second setup guide
 - `IMPLEMENTATION_SUMMARY.md` - What was built
 - `IMPLEMENTATION_CHECKLIST.md` - Testing checklist
+
+### Architecture Comparison
+
+**Original Implementation** (9 files, ~2,656 lines):
+- Multi-layer architecture with separation of concerns
+- ClaudeInterviewAgent wrapper class
+- InterviewCoordinator orchestration layer
+- Separate SessionStore and FileManager classes
+- Comprehensive type system
+- Best for: Large teams, complex features, production at scale
+
+**Simplified Implementation** (1 file, ~777 lines):
+- Single-file design with direct Claude SDK usage
+- Inline file operations
+- Simple Map-based session management
+- String-based conversation history
+- 69% less code, 88% fewer files
+- Best for: Getting started, prototyping, learning, single developers
+
+Both implementations provide identical functionality and user experience.
 
 ### Integration with Course Materials
 

@@ -45,7 +45,8 @@ Thumbs.db
 *~
 
 # Transcripts (interview recordings)
-agents/deep-interview/*.md
+# Removed gitignore rule to track interview transcripts
+# agents/deep-interview/*.md
 !agents/deep-interview/.gitkeep
 
 # Temporary files
