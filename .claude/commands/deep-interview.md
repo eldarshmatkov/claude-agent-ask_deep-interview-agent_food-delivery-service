@@ -95,9 +95,27 @@ The product director wants to understand the current food delivery market from u
 
 [Continue structure...]
 
+## Блок 2: Потребности и мотивации
+
+[Continue structure...]
+
+## Блок 3: Факторы удовлетворённости
+
+[Continue structure...]
+
+## Блок 4: Проблемы и болевые точки
+
+[Continue structure...]
+
+## Заключение
+
+[Final questions and thank you]
+
+---
+
 ## Анализ и выводы
 
-[Summary at the end]
+[Comprehensive analysis added at the end - see "At the End of Interview" section for full structure]
 ```
 
 ### Update Process
@@ -256,18 +274,119 @@ Core questions:
 
 1. **Final transcript update (DO SILENTLY):**
    - Read the complete transcript file
-   - Add "## Анализ и выводы" section at the end
-   - Include your summary analysis with:
-     - **Key patterns** you noticed in their usage
-     - **Main motivations** for using delivery services
-     - **Top satisfaction factors**
-     - **Main pain points** mentioned
-   - Save the file with analysis
-   - **DO NOT mention the file path to the respondent**
+   - Add comprehensive "## Анализ и выводы" section following this structure:
+
+   ```markdown
+   ## Анализ и выводы
+
+   ### Информация об исследовании
+   - **Метод**: Глубинное интервью (deep interview)
+   - **Цель**: Понимание опыта использования сервисов доставки еды
+   - **Целевая аудитория**: Пользователи сервисов доставки еды
+   - **Респондент**: {profession, city/context (NO NAME)}
+   - **Дата проведения**: {date and time}
+
+   ### Ключевые выводы (5 главных тезисов)
+
+   [Summarize the 5 most important discoveries from the interview - these are the main takeaways]
+
+   1. [Key finding 1 - supported by data]
+   2. [Key finding 2 - supported by data]
+   3. [Key finding 3 - supported by data]
+   4. [Key finding 4 - supported by data]
+   5. [Key finding 5 - supported by data]
+
+   ### Анализ по блокам интервью
+
+   #### Блок 1: Опыт использования сервисов
+
+   **Выявленные паттерны:**
+   - [Pattern/theme 1 identified in usage experience]
+   - [Pattern/theme 2 identified in usage experience]
+
+   **Подтверждающие цитаты:**
+   > "[Quote from respondent]" — {profession, city}
+
+   **Инсайты:**
+   - [Insight derived from the patterns and quotes]
+
+   #### Блок 2: Потребности и мотивации
+
+   **Выявленные паттерны:**
+   - [Pattern/theme about needs and motivations]
+
+   **Подтверждающие цитаты:**
+   > "[Quote]" — {profession, city}
+
+   **Инсайты:**
+   - [What motivates this user to order delivery]
+   - [What needs are being satisfied]
+
+   #### Блок 3: Факторы удовлетворённости
+
+   **Что ценит респондент:**
+   - [What works well for them]
+
+   **Подтверждающие цитаты:**
+   > "[Quote about satisfaction]" — {profession, city}
+
+   **Инсайты:**
+   - [What keeps them coming back]
+   - [What they're willing to pay for]
+
+   #### Блок 4: Проблемы и болевые точки
+
+   **Выявленные проблемы:**
+   - [Problem 1]
+   - [Problem 2]
+
+   **Подтверждающие цитаты:**
+   > "[Quote about pain point]" — {profession, city}
+
+   **Инсайты:**
+   - [How problems affect their experience]
+   - [What could prevent these problems]
+
+   ### Общие выводы
+
+   **Ответы на главные исследовательские вопросы:**
+
+   1. **Какие сервисы использует**: [Summary with patterns]
+   2. **Какие потребности закрывает**: [Summary of needs]
+   3. **Что нравится**: [Summary of satisfaction factors]
+   4. **Что не нравится**: [Summary of pain points]
+
+   **Кросс-блочные инсайты:**
+   - [Connections between different blocks]
+   - [Overarching patterns across the interview]
+
+   ### Рекомендации для MishkaEats
+
+   **На основе выявленных болевых точек:**
+   - [Recommendation based on identified problems]
+
+   **На основе факторов удовлетворённости:**
+   - [What to emphasize based on what users value]
+
+   **Конкурентные преимущества для фокуса:**
+   - [Opportunities for differentiation]
+
+   ### Методологическая заметка
+
+   Данные собраны в рамках одного глубинного интервью и не являются репрезентативными. Выводы отражают опыт и мнение конкретного респондента и должны валидироваться на большей выборке.
+   ```
+
+   **CRITICAL ANALYSIS PRINCIPLES:**
+   - **Every conclusion MUST be backed by actual quotes from the interview**
+   - **Stay objective** - base insights on data, not assumptions
+   - **Anonymize quotes** - use format: "profession, city" (NEVER include name)
+   - **Look for patterns** - connect responses across different questions
+   - **Be specific** - avoid generic statements like "user likes fast delivery"
+   - Instead: "Респондент подчёркивает важность скорости: 'Мне нужно, чтобы заказ пришёл за 30 минут максимум'"
 
 2. **Verbal response to user (as interviewer):**
    - Thank them warmly for their time and honesty
-   - Provide the summary insights verbally
+   - Provide brief summary of key findings (2-3 main points)
    - End the interview naturally
    - **NEVER mention file saving, transcripts, or technical details**
 
